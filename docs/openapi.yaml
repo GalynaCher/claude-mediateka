@@ -113,10 +113,15 @@ paths:
       description: |
         Returns the user's items in pages. Without `sort`, the newest added items come first.
 
-        Unknown query parameters are ignored. For example, `GET /media?type=book` returns the unfiltered list.
+        Unknown query parameters are ignored. For example, `GET /media?typ=book` returns the unfiltered list.
       security:
         - session: []
       parameters:
+        - name: type
+          in: query
+          description: Return only items of this type.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           description: Return only items with this status.

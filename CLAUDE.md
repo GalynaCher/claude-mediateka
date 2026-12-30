@@ -57,5 +57,5 @@ Throw, and let `src/middleware/error-handler.ts` write the response:
 - The database does not enforce the rating range, the title length, the enum values or the link between rating and status. Code that writes through Prisma directly must keep these rules itself.
 - `prisma/seed.ts` bypasses the Zod schemas and has its own copy of the completion rule. Update it when the rule changes.
 - The default status `planned` is set in three places: `createMediaSchema`, `applyCompletionRule` and `prisma/schema.prisma`.
-- Unknown body fields give 400, but unknown query parameters are ignored: `GET /media?type=book` returns the unfiltered list.
+- Unknown body fields give 400, but unknown query parameters are ignored: `GET /media?typ=book` returns the unfiltered list.
 - Use npm 11. npm 12 blocks the install script of `better-sqlite3`, so the database driver does not load. npm 10.5.2 removes the `libc` fields from `package-lock.json`.

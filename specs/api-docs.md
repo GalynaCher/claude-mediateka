@@ -40,7 +40,7 @@ The feature is done when:
 
 - **Not logged in:** the page opens, but private endpoints still require login when called from it.
 - **Real data:** requests from the page are real. A `DELETE` permanently removes the item from `dev.db`.
-- **Unknown query parameters:** the description of `GET /media` says that they are ignored, so `GET /media?type=book` returns the unfiltered list.
+- **Unknown query parameters:** the description of `GET /media` says that they are ignored, so `GET /media?typ=book` returns the unfiltered list.
 - **The documentation's own addresses:** `/docs` and `/docs/openapi.yaml` are not in the description, and the endpoint check skips them.
 - **Demo data not loaded:** login with the example returns 401.
 - **Project in a dot folder:** the documentation also works when a folder in the project path starts with a dot, such as `.claude/worktrees/x`.
