@@ -111,7 +111,7 @@ paths:
       tags: [media]
       summary: List items
       description: |
-        Returns the user's items in pages, newest added first.
+        Returns the user's items in pages. Without `sort`, the newest added items come first.
 
         Unknown query parameters are ignored. For example, `GET /media?type=book` returns the unfiltered list.
       security:
@@ -122,6 +122,15 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: |
+            Sort by rating: `-rating` from highest to lowest, `rating` from lowest to highest. The whole list is sorted before it is split into pages.
+
+            In both directions, items without a rating come last, and items with the same rating are ordered newest added first.
+          schema:
+            type: string
+            enum: [rating, -rating]
         - name: page
           in: query
           description: Page number. A page after the last one has no items.

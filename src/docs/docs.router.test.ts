@@ -322,8 +322,11 @@ const requests: Record<string, Record<string, (() => request.Test)[]>> = {
     401: [() => request(app).get("/auth/me")],
   },
   "get /media": {
-    200: [() => agent.get("/media")],
-    400: [() => agent.get("/media?page=0")],
+    200: [() => agent.get("/media"), () => agent.get("/media?sort=-rating")],
+    400: [
+      () => agent.get("/media?page=0"),
+      () => agent.get("/media?sort=title"),
+    ],
     401: [() => request(app).get("/media")],
   },
   "post /media": {

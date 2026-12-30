@@ -10,7 +10,7 @@ There is no frontend: clients use HTTP. The project runs only locally. It is a l
 
 - **Account:** register, log in, log out, see the current user. Registration also logs the user in.
 - **Items:** add, view, change and delete an item. An item has a title, a type, a status, a rating and a completion date.
-- **List:** view own items in pages, newest added first, with an optional filter by status.
+- **List:** view own items in pages, newest added first, with an optional filter by status and optional sorting by rating.
 
 ## Business rules
 
@@ -19,6 +19,7 @@ There is no frontend: clients use HTTP. The project runs only locally. It is a l
 - Each user has their own list. Users do not see each other's items.
 - A rating is an integer from 1 to 5.
 - Only completed items have a rating.
+- The list can be sorted by rating, from highest to lowest or from lowest to highest. In both directions, items without a rating come last, and items with the same rating are ordered newest added first.
 
 ### Current behavior, not confirmed
 
@@ -55,5 +56,5 @@ Accounts:
 6. Can the type change after creation? Will there be more types?
 7. Can a user have two items with the same title and type?
 8. Is deletion permanent, or is a trash needed?
-9. Which other filters, search or sorting does the list need? Should unknown query parameters be ignored or rejected?
+9. Apart from the filter by status and sorting by rating, which filters, search or sorting does the list need? Should unknown query parameters be ignored or rejected?
 10. Are password recovery, account deletion, shared lists or an administrator role needed?
